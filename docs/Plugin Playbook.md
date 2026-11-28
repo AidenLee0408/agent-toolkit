@@ -11,7 +11,7 @@ last_reviewed: 2026-10-27
 
 ## 1. 작업별 우선순위
 
-한 작업에는 먼저 쓸 스킬을 하나만 정한다. 보조 스킬은 필요할 때만 부른다.
+한 작업에는 먼저 쓸 스킬을 하나만 정한다. 보조 스킬은 필요할 때만 부른다. Codex에 개별 연결한 독립 스킬은 접두어 없이 정확한 스킬명으로 적는다. 출처·버전·의존성과 확인 범위는 [Skills](Skills.md)에 기록한다.
 
 **표기:** 스킬은 `플러그인:스킬`, 훅은 `플러그인 (훅: 시점)`, 출력 스타일은 `플러그인 (출력 스타일)`로 적는다. 플러그인 이름만 적지 않는다. `/code-review`, `/simplify`는 Claude Code 기본 명령이다.
 
@@ -27,6 +27,13 @@ last_reviewed: 2026-10-27
 | 랜딩 페이지 처음 만들기 | `taste-skill:design-taste-frontend` | `ui-ux-pro-max:ui-ux-pro-max` (색과 폰트 데이터만) | `frontend-design:frontend-design`, `impeccable:impeccable` | 가설 |
 | 제품 UI (대시보드, 설정 화면) | `ui-ux-pro-max:ui-ux-pro-max` | `ui-ux-pro-max:design-system`, `frontend-design:frontend-design` | `taste-skill:design-taste-frontend` | 가설 |
 | UI 다듬기와 점검 | `impeccable:impeccable` (polish, audit) | — | `taste-skill:design-taste-frontend`, `ui-ux-pro-max:ui-ux-pro-max` | 가설 |
+| 애니메이션 끊김과 렌더링 비용 점검 | `fixing-motion-performance` | `impeccable:impeccable` (관련 UI 검토만) | 디자인 방향을 다시 정하는 스킬 | 2026-11-28 설치 승인. 시험 사용, 효과 미검증 |
+| 웹 품질을 종합 점검할 때 | `web-quality-audit` | 분야별 검토는 필요한 부분만 | 같은 범위를 중복 점검하는 스킬 | 2026-11-28 설치 승인. 시험 사용, 효과 미검증 |
+| Stitch 화면 생성·수정·변형 | `stitch::generate-design` (UI 디자인 전문가) | 필요 시 보관된 디자인 시스템·업로드 지원 자료 | 연결 전에 원격 도구를 호출하지 않는다 | 2026-11-28 파일 설치. Stitch 연결·실행 미시험 |
+| 소스에서 디자인 시스템 추출 | `stitch::extract-design-md` (디자인 시스템 전문가) | URL 모드에서만 Puppeteer 조건을 확인한다 | 같은 범위의 문서화 스킬을 중복 적용하지 않는다 | 2026-11-28 파일 설치. 소스 모드는 외부 연결이 필요 없다 |
+| Stitch 디자인을 React로 변환·동기화 | `stitch::react-components` (프런트엔드 전문가) | 필요한 웹 플랫폼 지침만 참고한다 | 다른 스택을 자동으로 바꾸지 않는다 | 2026-11-28 파일 설치. MCP·다운로드·검증 조건 별도 |
+| Stitch용 디자인 방향 문서 작성 | `taste-design` (UI 디자인 전문가) | 생성 작업에서 `stitch::generate-design` | 기존 taste·impeccable의 방향 지시를 중복 적용하지 않는다 | 2026-11-28 파일 설치. 작업별 선택, 효과 미검증 |
+| HTML·CSS·DOM 구현 전에 최신 패턴을 확인할 때 | `modern-web-guidance` (프런트엔드 전문가) | 작업의 디자인·구현 스킬 | 백엔드·도구 설정 작업, 요청 없는 전체 legacy-scan | 2026-11-28 파일 설치. CLI 실행·네트워크 조건 별도 |
 | 랜딩 페이지 문구 | `marketing-skills:copywriting` | `writing-quality:writing-enforcer` | `marketing:draft-content` | 가설 |
 | 가격과 결제 화면 | `marketing-skills:pricing`, `marketing-skills:paywalls` | `stripe:stripe-best-practices` (다시 켠 뒤) | — | 가설 |
 | 사람이 읽는 글 (제품 화면, 문서, README, 표, 상태 이름) | `side-skills:writing-clear-korean` | `marketing-skills:copy-editing` (영어 홍보 문구) | — | 창업자 결정 2026-10-27 (UI Wording) |
@@ -63,6 +70,8 @@ last_reviewed: 2026-10-27
 | `ui-ux-pro-max:ui-ux-pro-max` ↔ `frontend-design:frontend-design` | 둘 다 제품 UI를 설계한다 | `ui-ux-pro-max:ui-ux-pro-max`를 먼저 쓴다 | 가설 |
 | `ui-ux-pro-max:design-system` ↔ `impeccable:impeccable` (document) | 둘 다 디자인 시스템 문서를 만든다 | 처음 만들 때는 `ui-ux-pro-max:design-system`, 완성된 화면에서 뽑을 때는 impeccable을 쓴다 | 가설 |
 | `impeccable (훅: 파일 수정 후, 답변 끝)` ↔ UI가 없는 작업 | 파일을 고칠 때마다 훅이 실행되고, 답변 끝에 최대 30초가 걸린다 | 허브나 백엔드 작업에서 느려지면 끈다 | 가설 |
+
+`taste-design`은 기존 `taste-skill:design-taste-frontend`와 다른 스킬이다. Stitch용 방향 작성에 선택하며, 기존 브랜드·접근성·모션 요구와 충돌하는 강한 스타일 규칙을 자동 적용하지 않는다. 추출 문서와 실제 렌더링 검증, 파일 설치와 MCP·CLI 호출 성공을 구분한다. 상세 모드와 승인 조건은 [Skills](Skills.md)를 따른다.
 
 **마케팅**
 
